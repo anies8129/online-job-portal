@@ -1,0 +1,50 @@
+﻿@model naukrimvcproject.Models.jobcls
+@{
+    Layout = null;
+}
+<h2>please provide job details</h2>
+<div>
+    @using (Html.BeginForm("job_insertclick", "jobadd", FormMethod.Post))
+    {
+<div>
+    <label>Job title</label>
+</div>
+                <div>
+                    @Html.TextBoxFor(m => m.job_tit)
+                </div>
+                                <div>
+                                    <label>Skills required for the position</label>
+                                </div>
+                                                <div>
+                                                    @Html.TextAreaFor(m => m.skills)
+                                                </div>
+                                                                <div>
+                                                                    <label>experience required for the position</label>
+                                                                </div>
+                                                                                <div>
+                                                                                    @Html.TextAreaFor(m => m.exp)
+                                                                                </div>
+                                                                                                <div>
+                                                                                                    <label>Last Date to Apply</label>
+                                                                                                </div>
+                                                                                                                <div>
+                                                                                                                    @Html.TextBoxFor(m => m.lastdate, new { @type = "date" })
+                                                                                                                </div>
+                                                                                                                                <div>
+                                                                                                                                    <label>provide the location</label>
+                                                                                                                                </div>
+                                                                                                                                                <div>
+                                                                                                                                                    @Html.TextBoxFor(m => m.loc)
+                                                                                                                                                </div>
+                                                                                                                                                                <div>
+                                                                                                                                                                    <label>salary</label>
+                                                                                                                                                                </div>
+                                                                                                                                                                                <div>
+                                                                                                                                                                                    @Html.TextBoxFor(m => m.salary)
+                                                                                                                                                                                </div>
+                                                                                                                                                                                                <div>
+                                                                                                                                                                                                    <input type="submit" value="add job" />
+                                                                                                                                                                                                    @Html.DisplayFor(m => m.msg)
+                                                                                                                                                                                                </div>}
+</div>
+

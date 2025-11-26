@@ -1,0 +1,57 @@
+﻿@model naukrimvcproject.Models.jobsearchcls
+@{
+    ViewBag.Title = "jobsearch_load";
+}
+
+<h2>jobsearch_load</h2>
+
+@using (Html.BeginForm("searchjob_click", "jobsearch", FormMethod.Post))
+{
+<table style="width: 100%; border: 1px solid lightgray; background-color: LightGray;">
+    <tr>
+        <td style="width: 25%; padding-right: 10px;">
+            @Html.TextBoxFor(m => m.insertse.skills, new { @style = "width: 100%;", placeholder = "Skills" })
+        </td>
+        <td style="width: 25%; padding-right: 10px;">
+            @Html.TextBoxFor(m => m.insertse.experience, new { @style = "width: 100%;", placeholder = "Experience" })
+        </td>
+        <td style="width: 25%; padding-right: 10px;">
+            @Html.TextBoxFor(m => m.insertse.loc, new { @style = "width: 100%;", placeholder = "Location" })
+        </td>
+        <td style="width: 25%; text-align: right;">
+            <input type="submit" value="Search" class="buttons" style="background-color: navy; color: white; padding: 5px 10px;" />
+        </td>
+    </tr>
+</table>}
+<br />
+
+<table class="table w3-container">
+    <tr>
+        <th><label>Company</label></th>
+        <th><label>Job</label></th>
+        <th><label>Experience</label></th>
+        <th><label>Skills</label></th>
+        <th><label>Salary</label></th>
+        <th><label>End Date</label></th>
+        <th><label>Location</label></th>
+        <th></th>
+    </tr>
+    @foreach (var item in Model.selectjob)
+    {
+<tr>
+    <td>@Html.DisplayFor(modelItem => item.companyid)</td>
+    <td>@Html.DisplayFor(modelItem => item.job_title)</td>
+    <td>@Html.DisplayFor(modelItem => item.experience)</td>
+    <td>@Html.DisplayFor(modelItem => item.skills)</td>
+    <td>@Html.DisplayFor(modelItem => item.salary)</td>
+    <td>
+        @Html.DisplayFor(modelItem => item.lastdate)
+    </td>
+    <td>@Html.DisplayFor(modelItem => item.loc)</td>
+    <td>
+        @Html.ActionLink("ApplyNow", "Application_load", "addapplication",
+            new { jid = item.jobid, cid = item.companyid },
+            new { @class = "button" })
+    </td>
+</tr>}
+</table>

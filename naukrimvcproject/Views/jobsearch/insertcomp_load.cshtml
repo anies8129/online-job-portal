@@ -1,0 +1,71 @@
+﻿@model naukrimvcproject.Models.companyinsert
+@{
+    ViewBag.Title = "insertcomp_load";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>company registration</h2>
+<div>
+    @using (Html.BeginForm("insertcomp_click", "jobsearch", FormMethod.Post))
+    {
+      <div>
+      <label>company name</label>
+      </div>
+                <div>
+                    @Html.TextBoxFor(m => m.cname)
+                    @*@Html.ValidationMessageFor(m => m.cname)*@
+                </div>
+                                <div>
+                                    <label>company description</label>
+                                </div>
+                                                <div>
+                                                    @Html.TextAreaFor(m => m.cdesc)
+                                                    @*@Html.ValidationMessageFor(m => m.cdesc)*@
+                                                </div>
+                                                                <div>
+                                                                    <label>company address</label>
+                                                                </div>
+                                                                                <div>
+                                                                                    @Html.TextBoxFor(m => m.caddr)
+                                                                                    @*@Html.ValidationMessageFor(m => m.caddr)*@
+                                                                                </div>
+                                                                                                <div>
+                                                                                                    <label>company phone</label>
+                                                                                                </div>
+                                                                                                                <div>
+                                                                                                                    @Html.TextBoxFor(m => m.phone)
+
+                                                                                                                </div>
+                                                                                                                                <div>
+                                                                                                                                    <label>company website</label>
+                                                                                                                                </div>
+                                                                                                                                                <div>
+                                                                                                                                                    @Html.TextBoxFor(m => m.cweb)
+                                                                                                                                                    @*@Html.ValidationMessageFor(m => m.cweb)*@
+                                                                                                                                                </div>
+                                                                                                                                                                <div>
+                                                                                                                                                                    <label>username</label>
+                                                                                                                                                                </div>
+                                                                                                                                                                                <div>
+                                                                                                                                                                                    @Html.TextBoxFor(m => m.username)
+                                                                                                                                                                                    @*@Html.ValidationMessageFor(m => m.username)*@
+                                                                                                                                                                                </div>
+                                                                                                                                                                                                <div>
+                                                                                                                                                                                                   <label>password</label>
+                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                    @Html.TextBoxFor(m => m.pwd)
+                                                                                                                                                                                           </div>
+                                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                                    <label>confirm password</label>
+                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                                                    @Html.TextBoxFor(m => m.confirmpassword)
+                                                                                                                                                                                                                                                    @*@Html.ValidationMessageFor(m => m.confirmpassword)*@
+                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                                                                    <input type="submit" value="register" />
+                                                                                                                                                                                                                                                                    @Html.DisplayFor(m => m.msg)
+                                                                                                                                                                                                                                                                </div>
+    }
+</div>

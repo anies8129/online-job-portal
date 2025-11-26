@@ -1,0 +1,27 @@
+﻿@model naukrimvcproject.Models.logincls
+@{
+    Layout = null;
+}
+<h2>login</h2>
+<div>
+    @using (Html.BeginForm("login_click", "login", FormMethod.Get))
+    {
+<div>
+    <label>username</label>
+    <div>
+        @Html.TextBoxFor(m => m.username)
+        @Html.ValidationMessageFor(m => m.username)
+    </div>
+</div>
+                <div>
+                    <label>password</label>
+                    <div>
+                        @Html.TextBoxFor(m => m.password)
+                        @Html.ValidationMessageFor(m => m.password)
+                    </div>
+                </div>
+                                <div>
+                                    <input type="submit" value="login" />
+                                    @Html.DisplayFor(m => m.msg)
+                                </div>}
+</div>

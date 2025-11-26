@@ -1,0 +1,116 @@
+﻿@model naukrimvcproject.Models.userinsert
+@{
+    Layout = null;
+}
+
+<h2>new user registeration</h2>
+<div>
+       
+    @using (Html.BeginForm("userinsert_click", "userreg", FormMethod.Post))
+    {
+<div>
+    <label>Name</label>
+</div>
+                <div>
+                    @Html.TextBoxFor(m => m.name)
+                    @Html.ValidationMessageFor(m => m.name)
+                </div>
+                                <div>
+                                    <label>age</label>
+                                </div>
+                                                <div>
+                                                    @Html.TextBoxFor(m => m.age)
+                                                    @Html.ValidationMessageFor(m => m.age)
+                                                </div>
+                                                                <div>
+                                                                    <label>address</label>
+                                                                    <div>
+                                                                        @Html.TextAreaFor(m => m.address)
+                                                                        @Html.ValidationMessageFor(m => m.address)
+                                                                    </div>
+                                                                </div>
+                                                                                <div>
+                                                                                    <label>email</label>
+                                                                                </div>
+                                                                                                <div>
+                                                                                                    @Html.TextBoxFor(m => m.email)
+                                                                                                    @Html.ValidationMessageFor(m => m.email)
+                                                                                                </div>
+                                                                                                                <div>
+                                                                                                                    <label>phone</label>
+                                                                                                                </div>
+                                                                                                                                <div>
+                                                                                                                                    @Html.TextBoxFor(m => m.phone)
+
+                                                                                                                                </div>
+                                                                                                                                                <div>
+                                                                                                                                                    <label>location</label>
+                                                                                                                                                </div>
+                                                                                                                                                                <div>
+                                                                                                                                                                    @Html.TextBoxFor(m => m.location)
+
+                                                                                                                                                                </div>
+
+                                                                                                                                                                                <div>
+                                                                                                                                                                                    <label>gender</label>
+                                                                                                                                                                                </div>
+                                                                                                                                                                                                <div>
+                                                                                                                                                                                                    Male
+                                                                                                                                                                                                    @Html.RadioButtonFor(m => m.gender, "male")
+                                                                                                                                                                                                    female
+                                                                                                                                                                                                    @Html.RadioButtonFor(m => m.gender, "female")
+                                                                                                                                                                                                </div>
+
+                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                    <label>qualification</label>
+                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                                    @foreach (var items in Model.myfavqual)
+                                                                                                                                                                                                                                    {
+                                                                                                                                                                                                                    <label>
+                                                                                                                                                                                                                        <input type="checkbox" value="@items.value" checked="@items.ischecked" name="selectedqual" id="@items.value" />@Html.Raw(items.text)
+                                                                                                                                                                                                                    </label>}
+                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                                                    <div>
+                                                                                                                                                                                                                                                        <label>experience</label>
+                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                    <div>
+                                                                                                                                                                                                                                                        @Html.TextBoxFor(m => m.exp)
+                                                                                                                                                                                                                                                        @Html.ValidationMessageFor(m => m.exp)
+                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                    <div>
+                                                                                                                                                                                                                                                        <label>skills</label>
+                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                    <div>
+                                                                                                                                                                                                                                                        @Html.TextBoxFor(m => m.skills)
+                                                                                                                                                                                                                                                        @Html.ValidationMessageFor(m => m.skills)
+                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                    <label>username</label>
+                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                                                                    @Html.TextBoxFor(m => m.username)
+                                                                                                                                                                                                                                                                    @Html.ValidationMessageFor(m => m.username)
+
+                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                                                                                    <label>password</label>
+                                                                                                                                                                                                                                                                                    <div>
+
+                                                                                                                                                                                                                                                                                        @Html.PasswordFor(m => m.pwd)
+
+                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                                                                                                    <label>confirm password</label>
+                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                                                                                                                    @Html.PasswordFor(m => m.confrimpwd)
+                                                                                                                                                                                                                                                                                                                    @Html.ValidationMessageFor(m => m.confrimpwd)
+                                                                                                                                                                                                                                                                                                                </div>
+                                                                                                                                                                                                                                                                                                                                <div>
+                                                                                                                                                                                                                                                                                                                                    <input type="submit" value="insert" />
+                                                                                                                                                                                                                                                                                                                                    @Html.DisplayFor(m => m.msg)
+
+                                                                                                                                                                                                                                                                                                                                </div>}
+</div>

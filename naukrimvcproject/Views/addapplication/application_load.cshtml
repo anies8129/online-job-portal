@@ -1,0 +1,27 @@
+﻿@model naukrimvcproject.Models.apllcls
+.
+@{
+    ViewBag.Title = "application_load";
+}
+
+<h2>please provide your details</h2>
+<div>
+    @using (Html.BeginForm("application_click", "addapplication", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+<div>
+    <label>provide your resume</label>
+</div>
+                <div>
+                    @Html.TextBox("File", "", new { Type = "File" })
+                </div>
+
+                                <div>
+                                    <input type="submit" value="upload your application" />
+                                    @Html.DisplayFor(m => m.msg)
+                                </div>}
+</div>
+@{ if (TempData["msg"] != null)
+                {
+    <script>
+            alert('@TempData["msg"]')
+    </script> } }
